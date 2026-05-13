@@ -1,0 +1,8 @@
+# 내부 검증 로그 (배포 미포함)
+docs/init-project-verification.md
+
+# OS·에디터
+.DS_Store
+.vscode/
+.idea/
+*.swp

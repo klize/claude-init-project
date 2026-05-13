@@ -1,0 +1,18 @@
+{
+  "_comment_ko": "claude-init-project SessionStart hook (PowerShell 버전). 순수 PowerShell 환경(Bash/WSL 미사용 Windows)용 별첨. 사용자 ~/.claude/settings.json의 hooks.SessionStart 배열에 머지. 일반 환경은 settings-snippet.json 사용.",
+  "_install_ko": "install.ps1 자동 머지 또는 docs/install-notes.md §5.2 수동 가이드.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 5,
+            "command": "powershell -NoProfile -Command \"$OutputEncoding=[System.Text.UTF8Encoding]::new(); [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); if (Test-Path .claude) { exit 0 }; foreach ($m in '.git','package.json','Cargo.toml','pyproject.toml','go.mod','src','lib') { if (Test-Path $m) { exit 0 } }; Write-Host '🌱 빈 디렉토리네요. /init-project <name> 형식으로 새 프로젝트 셋업을 시작할 수 있어요.'; Write-Host '본문에 도메인·스택·UI·제약 등 컨텍스트를 같이 적어주시면 자동 파싱합니다.'; Write-Host ''; Write-Host '예:'; Write-Host '  /init-project myapp'; Write-Host '  B2B SaaS for inventory. Stack: Next.js + Supabase. UI: 웹+모바일.'\""
+          }
+        ]
+      }
+    ]
+  }
+}
